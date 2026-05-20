@@ -1,0 +1,241 @@
+# LifePixelLog
+
+LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App，用于记录学习、实验、饮食、旅行、视频素材、健康状态和日常笔记。
+
+当前优先开发 Web/PWA 版本，目标是在 iPhone Safari 中添加到主屏幕并像 App 一样使用。后续保留迁移到 SwiftUI + SwiftData + HealthKit 原生 iOS App 的架构。
+
+## 功能概览
+
+计划中的核心模块：
+
+- 首页仪表盘：个人信息、日期、今日记录数量、健康摘要和模块网格。
+- 学习模块：学习科目、学习笔记、学习时长、关键词、复习日期。
+- 实验模块：实验项目、按日期组织实验记录、当天记录自动进入或创建。
+- 饮食模块：早餐、午餐、晚餐、加餐、心情和照片占位。
+- 旅游模块：地点、时间、游记和照片占位。
+- 视频模块：视频、课程、电影或灵感素材记录。
+- 日常笔记：当天想法、灵感、待办和情绪。
+- 健康模块：PWA 阶段为占位；原生 iOS 阶段接入 HealthKit 步数。
+
+## 当前开发状态
+
+当前阶段：Phase 0 Project Planning
+
+已规划内容：
+
+- 项目愿景与产品目标。
+- PWA-first 技术路线。
+- 后续 SwiftUI + HealthKit 原生迁移路线。
+- 目录结构。
+- 数据模型。
+- UI design system。
+- Git/GitHub 工作流。
+- 隐私与调试规则。
+
+Phase 0 不包含可运行 App 代码。Phase 1 才会创建 PWA 项目骨架。
+
+## 技术栈
+
+### 当前优先路线：Web/PWA
+
+- TypeScript
+- React
+- Vite
+- PWA Manifest
+- Service Worker
+- IndexedDB or local-first storage
+- Vitest
+- React Testing Library
+- Playwright
+
+### 后续原生 iOS 路线
+
+- Swift
+- SwiftUI
+- SwiftData
+- HealthKit
+- PhotosUI
+- Foundation Calendar
+- SwiftUI Preview
+
+Python 只允许作为辅助脚本使用，例如生成 mock 数据、处理文档或生成占位资源，不参与 App 主体逻辑。
+
+## 项目架构
+
+仓库采用 monorepo-style 结构：
+
+- `apps/pwa`: 当前优先开发的 iPhone Safari PWA。
+- `apps/ios/LifePixelLog`: 后续 SwiftUI/HealthKit 原生 iOS App 预留结构。
+- `docs`: 架构决策和补充文档。
+- `scripts`: 辅助脚本。
+- `assets`: 像素风占位资源。
+- `.github/workflows`: 后续 CI 配置。
+
+PWA 架构原则：
+
+- UI 组件只负责展示。
+- 业务逻辑放在 `features` 或 `services`。
+- 本地存储通过 service 封装。
+- 数据模型与未来 SwiftData 模型语义对齐。
+
+原生 iOS 架构原则：
+
+- SwiftUI App Lifecycle。
+- SwiftData 持久化。
+- HealthKit 逻辑全部放入 `HealthKitService`。
+- View 不直接读取 HealthKit 或承载复杂业务逻辑。
+
+## 目录结构
+
+```text
+.
+├── codex.md
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── apps/
+│   ├── pwa/
+│   │   ├── public/
+│   │   │   └── icons/
+│   │   └── src/
+│   │       ├── app/
+│   │       ├── components/
+│   │       ├── features/
+│   │       ├── models/
+│   │       ├── services/
+│   │       ├── styles/
+│   │       └── utils/
+│   └── ios/
+│       └── LifePixelLog/
+│           ├── Models/
+│           ├── Views/
+│           ├── ViewModels/
+│           ├── Services/
+│           ├── Components/
+│           ├── Resources/
+│           ├── PreviewContent/
+│           └── Utilities/
+├── docs/
+├── scripts/
+├── assets/
+└── .github/
+```
+
+## 如何运行 PWA
+
+Phase 0 尚未创建可运行 PWA。Phase 1 创建项目骨架后，预计运行方式为：
+
+```bash
+cd apps/pwa
+npm install
+npm run dev
+```
+
+然后在浏览器中打开本地开发地址。iPhone 真机调试时，应让手机和开发机处于同一局域网，并访问 Vite 暴露的 network URL。
+
+## 如何在 Xcode 中运行
+
+Phase 0 尚未创建 Xcode project。进入原生 iOS 阶段后，预计流程为：
+
+1. 打开 `apps/ios/LifePixelLog` 下的 Xcode project 或 workspace。
+2. 选择 iOS 17+ simulator 或已连接 iPhone。
+3. 配置 Team 和 Bundle Identifier。
+4. 确认 HealthKit capability 仅在需要时开启。
+5. 使用 Xcode Run 启动。
+
+## 如何在 iPhone 真机测试
+
+### PWA
+
+1. 在开发机启动 PWA dev server。
+2. 使用同一局域网下的 iPhone Safari 打开 network URL。
+3. 点击 Safari share button。
+4. 选择 Add to Home Screen。
+5. 从主屏幕启动 LifePixelLog。
+
+### Native iOS
+
+1. 使用 Xcode 打开项目。
+2. 连接 iPhone 并信任开发机。
+3. 配置签名 Team。
+4. 如需测试 HealthKit，开启 HealthKit capability。
+5. 在真机运行并按系统弹窗授权。
+
+不得使用真实敏感健康数据作为测试 fixture 或提交内容。
+
+## Git 工作流
+
+如果本地尚未初始化：
+
+```bash
+git init
+git remote add origin https://github.com/GYT-010/system.git
+```
+
+稳定分支：
+
+```text
+main
+```
+
+阶段分支：
+
+```text
+feature/project-planning
+feature/app-skeleton
+feature/home-dashboard
+feature/swiftdata-models
+feature/experiment-records
+feature/healthkit
+feature/life-modules
+feature/docs-and-ci
+```
+
+每个阶段完成后执行：
+
+```bash
+git status
+git add .
+git commit -m "clear English commit message"
+git push origin current-branch
+```
+
+## 后续优化计划
+
+- Phase 1: 创建 PWA app skeleton。
+- Phase 2: 完成首页 MVP。
+- Phase 3: 接入本地数据模型和学习、实验基础记录。
+- Phase 4: 完成实验模块按日期记录。
+- Phase 5: 规划并实现原生 HealthKit 步数读取。
+- Phase 6: 完成饮食、旅行、视频、日常笔记模块。
+- Phase 7: 加入 GitHub Actions、隐私说明、错误处理和 PWA install QA。
+
+## 隐私说明
+
+- LifePixelLog 默认采用 local-first 思路。
+- 不提交真实 HealthKit 数据、用户隐私数据、token、API key、证书或本地数据库 dump。
+- PWA 阶段不读取 HealthKit。
+- 原生 iOS 阶段只有在用户授权后才读取 HealthKit。
+- HealthKit 第一版只读取步数，心率、睡眠和能量消耗先保留占位。
+
+## 常见问题
+
+### 当前是否可以运行 App？
+
+还不可以。当前是 Phase 0，只建立文档、Git 工作流和目录结构。Phase 1 会创建可运行 PWA。
+
+### 为什么优先 PWA 而不是 SwiftUI？
+
+当前目标是在 iPhone Safari 中快速获得可安装、可迭代的个人使用版本。SwiftUI + HealthKit 会作为后续原生路线保留。
+
+### PWA 可以读取 HealthKit 吗？
+
+不能直接读取。PWA 阶段只显示健康占位或手动记录。真实 HealthKit 读取需要后续原生 iOS App。
+
+### 后续能迁移到 SwiftUI 吗？
+
+可以。当前数据模型、模块命名和目录规划会尽量与未来 SwiftData/SwiftUI 结构对齐。
+
+### 是否可以提交本地测试数据？
+
+不要提交真实个人数据、真实健康数据或任何敏感信息。测试只能使用 mock 数据。
