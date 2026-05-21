@@ -18,7 +18,10 @@ export function PixelModuleCard({ module }: PixelModuleCardProps) {
         tone={module.colorToken}
       />
       <span className="pixel-module-card__content">
-        <span className="pixel-module-card__name">{module.name}</span>
+        <span className="pixel-module-card__topline">
+          <span className="pixel-module-card__name">{module.name}</span>
+          <span className="pixel-module-card__count">{module.todayCount}</span>
+        </span>
         <span className="pixel-module-card__description">{module.description}</span>
         <span className="pixel-module-card__meta">
           今日 {module.todayCount} 条 · {module.lastUpdatedLabel}

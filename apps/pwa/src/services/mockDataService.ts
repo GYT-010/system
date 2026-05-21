@@ -52,8 +52,8 @@ const modules: ModuleSummary[] = [
     type: 'study',
     name: '学习',
     description: '科目、笔记、时长',
-    todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    todayCount: 2,
+    lastUpdatedLabel: '09:20 更新',
     colorToken: 'study',
     iconPattern: pixelPatterns.book
   },
@@ -61,8 +61,8 @@ const modules: ModuleSummary[] = [
     type: 'experiment',
     name: '实验',
     description: '项目、条件、现象',
-    todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    todayCount: 1,
+    lastUpdatedLabel: '11:05 更新',
     colorToken: 'experiment',
     iconPattern: pixelPatterns.flask
   },
@@ -70,8 +70,8 @@ const modules: ModuleSummary[] = [
     type: 'diet',
     name: '饮食',
     description: '餐次、心情、备注',
-    todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    todayCount: 1,
+    lastUpdatedLabel: '12:30 更新',
     colorToken: 'diet',
     iconPattern: pixelPatterns.bowl
   },
@@ -80,7 +80,7 @@ const modules: ModuleSummary[] = [
     name: '旅游',
     description: '地点、游记、照片',
     todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    lastUpdatedLabel: '暂无记录',
     colorToken: 'travel',
     iconPattern: pixelPatterns.map
   },
@@ -88,8 +88,8 @@ const modules: ModuleSummary[] = [
     type: 'video',
     name: '视频',
     description: '课程、电影、素材',
-    todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    todayCount: 1,
+    lastUpdatedLabel: '15:40 更新',
     colorToken: 'video',
     iconPattern: pixelPatterns.play
   },
@@ -97,8 +97,8 @@ const modules: ModuleSummary[] = [
     type: 'notes',
     name: '日常笔记',
     description: '想法、待办、情绪',
-    todayCount: 0,
-    lastUpdatedLabel: '等待第一条记录',
+    todayCount: 1,
+    lastUpdatedLabel: '刚刚更新',
     colorToken: 'notes',
     iconPattern: pixelPatterns.note
   },
@@ -117,7 +117,9 @@ export function getHomeDashboardMock(): HomeDashboard {
   return {
     userProfile,
     dateLabel: formatTodayLabel(),
+    greeting: '今天也收集一点生命像素',
     todayRecordCount: modules.reduce((sum, module) => sum + module.todayCount, 0),
+    todayFocusLabel: '学习 + 实验',
     healthSummary: {
       isConnected: false,
       stepCountLabel: '步数占位',

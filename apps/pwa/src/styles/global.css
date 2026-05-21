@@ -14,6 +14,14 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background:
+    linear-gradient(rgba(44, 42, 39, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 42, 39, 0.035) 1px, transparent 1px),
+    var(--color-background);
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto;
 }
 
 button,
@@ -98,16 +106,60 @@ button {
 .pixel-header__stats span,
 .pixel-health-hint {
   border: 1px solid var(--color-line);
-  border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
   padding: 5px 9px;
 }
 
+.pixel-header__stats span {
+  border-radius: 999px;
+}
+
 .pixel-health-hint {
-  display: inline-flex;
+  display: grid;
+  gap: 2px;
   margin-top: 10px;
+  border-radius: 12px;
   color: var(--color-text-primary);
-  font-weight: 700;
+}
+
+.pixel-health-hint strong {
+  font-size: 0.92rem;
+}
+
+.pixel-health-hint span {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}
+
+.today-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.today-summary article {
+  display: grid;
+  gap: 2px;
+  min-height: 92px;
+  padding: 12px;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 4px 0 rgba(44, 42, 39, 0.06);
+}
+
+.today-summary span,
+.today-summary small {
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.today-summary strong {
+  overflow-wrap: anywhere;
+  font-size: 1.1rem;
+  line-height: 1.18;
 }
 
 .module-grid-section {
@@ -156,7 +208,29 @@ button {
   min-width: 0;
 }
 
+.pixel-module-card__topline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
 .pixel-module-card__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.pixel-module-card__count {
+  display: grid;
+  min-width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid var(--color-line-strong);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 0.86rem;
   font-weight: 800;
 }
 
@@ -285,6 +359,25 @@ button {
 @media (max-width: 430px) {
   .app-shell {
     padding-inline: 12px;
+  }
+
+  .pixel-header {
+    grid-template-columns: 54px 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .pixel-header__avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pixel-header__title {
+    font-size: 1.48rem;
+  }
+
+  .today-summary {
+    grid-template-columns: 1fr;
   }
 
   .module-grid {

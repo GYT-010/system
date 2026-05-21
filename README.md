@@ -19,7 +19,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 ## 当前开发状态
 
-当前阶段：Phase 1 PWA App Skeleton
+当前阶段：Phase 2 Home Dashboard MVP
 
 已规划内容：
 
@@ -32,7 +32,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 - Git/GitHub 工作流。
 - 隐私与调试规则。
 
-Phase 1 已创建 PWA 项目骨架，包含 Vite + React + TypeScript 入口、基础组件、首页空壳、mock 数据、PWA manifest 和 service worker。
+Phase 2 已基于 PWA 骨架完成首页 MVP，包括个人信息栏、今日概览、健康未连接提示、模块网格、像素风基础视觉和首页测试。
 
 ## 技术栈
 
@@ -232,7 +232,7 @@ git push origin current-branch
 
 ### 当前是否可以运行 App？
 
-还不可以。当前是 Phase 0，只建立文档、Git 工作流和目录结构。Phase 1 会创建可运行 PWA。
+可以运行 PWA 骨架和首页 MVP。进入 `apps/pwa` 后执行 `npm install` 和 `npm run dev`。
 
 ### 为什么优先 PWA 而不是 SwiftUI？
 
