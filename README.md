@@ -19,7 +19,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 ## 当前开发状态
 
-当前阶段：Phase 2 Home Dashboard MVP
+当前阶段：Phase 3 Local Records + Dexie CRUD
 
 已规划内容：
 
@@ -32,7 +32,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 - Git/GitHub 工作流。
 - 隐私与调试规则。
 
-Phase 2 已基于 PWA 骨架完成首页 MVP，包括个人信息栏、今日概览、健康未连接提示、模块网格、像素风基础视觉和首页测试。
+Phase 3 已在首页 MVP 上接入 Dexie + IndexedDB 本地数据层，支持统一记录表、模块筛选、新增、编辑、软删除、搜索和 JSON 导入导出。
 
 ## 技术栈
 
@@ -41,9 +41,10 @@ Phase 2 已基于 PWA 骨架完成首页 MVP，包括个人信息栏、今日概
 - TypeScript
 - React
 - Vite
+- Tailwind CSS
 - PWA Manifest
 - Service Worker
-- IndexedDB or local-first storage
+- Dexie.js + IndexedDB
 - Vitest
 - React Testing Library
 - Playwright
@@ -75,8 +76,10 @@ PWA 架构原则：
 
 - UI 组件只负责展示。
 - 业务逻辑放在 `features` 或 `services`。
-- 本地存储通过 service 封装。
-- 数据模型与未来 SwiftData 模型语义对齐。
+- 本地数据访问通过 `src/db/repositories` 封装。
+- UI 不直接操作 Dexie 或 IndexedDB。
+- 统一 `records` 表通过 `moduleId` 区分学习、实验、饮食、旅游、视频、日常笔记和健康模块。
+- 数据模型保留 `userId`、`syncStatus`、`version`、`deletedAt` 等字段，为未来 Supabase/PostgreSQL 或其他云同步方案预留。
 
 原生 iOS 架构原则：
 
@@ -102,6 +105,9 @@ PWA 架构原则：
 │   │       ├── components/
 │   │       ├── features/
 │   │       ├── models/
+│   │       ├── types/
+│   │       ├── db/
+│   │       │   └── repositories/
 │   │       ├── services/
 │   │       ├── styles/
 │   │       └── utils/
@@ -210,11 +216,25 @@ git commit -m "clear English commit message"
 git push origin current-branch
 ```
 
+## 数据架构
+
+当前 PWA 使用 Dexie.js 封装 IndexedDB，本地优先，不接真实后端。
+
+核心表：
+
+- `profiles`: 本地个人信息，预留 `userId`、`syncStatus`、`version`。
+- `modules`: 模块配置，例如学习、实验、饮食、旅游、视频、日常笔记、健康。
+- `records`: 统一记录表，通过 `moduleId` 区分模块。
+- `media`: 媒体占位表，当前不实现真实文件管理。
+- `settings`: key-value 设置表。
+
+记录使用软删除：删除时写入 `deletedAt`，默认列表隐藏已删除记录。
+
 ## 后续优化计划
 
 - Phase 1: 创建 PWA app skeleton。
 - Phase 2: 完成首页 MVP。
-- Phase 3: 接入本地数据模型和学习、实验基础记录。
+- Phase 3: 接入 Dexie + IndexedDB，完成统一记录 CRUD。
 - Phase 4: 完成实验模块按日期记录。
 - Phase 5: 规划并实现原生 HealthKit 步数读取。
 - Phase 6: 完成饮食、旅行、视频、日常笔记模块。

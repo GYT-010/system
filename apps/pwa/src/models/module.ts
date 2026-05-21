@@ -1,13 +1,7 @@
+import type { ModuleId } from '../types';
 import type { PixelPattern } from './pixel';
 
-export type ModuleType =
-  | 'study'
-  | 'experiment'
-  | 'diet'
-  | 'travel'
-  | 'video'
-  | 'notes'
-  | 'health';
+export type ModuleType = ModuleId;
 
 export interface ModuleSummary {
   type: ModuleType;

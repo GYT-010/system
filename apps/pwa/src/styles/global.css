@@ -1,5 +1,9 @@
 @import './tokens.css';
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 * {
   box-sizing: border-box;
 }
@@ -197,9 +201,18 @@ button {
 }
 
 .pixel-module-card:focus-visible,
-.pixel-button:focus-visible {
+.pixel-button:focus-visible,
+.record-list__item button:focus-visible,
+.backup-actions button:focus-visible,
+.backup-actions label:focus-within {
   outline: 3px solid rgba(44, 42, 39, 0.35);
   outline-offset: 3px;
+}
+
+.pixel-module-card--selected {
+  box-shadow:
+    0 5px 0 rgba(44, 42, 39, 0.12),
+    inset 0 0 0 3px rgba(44, 42, 39, 0.12);
 }
 
 .pixel-module-card__content {
@@ -356,6 +369,155 @@ button {
   color: var(--color-text-primary);
 }
 
+.records-workspace {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.records-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.search-bar,
+.record-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.search-bar span,
+.record-editor label span {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.search-bar input,
+.record-editor input,
+.record-editor select,
+.record-editor textarea {
+  width: 100%;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  padding: 10px 12px;
+}
+
+.record-editor textarea {
+  resize: vertical;
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.backup-actions button,
+.backup-actions label {
+  display: inline-grid;
+  min-height: 42px;
+  place-items: center;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-warm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0 12px;
+}
+
+.backup-actions input {
+  display: none;
+}
+
+.backup-message {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+}
+
+.record-editor,
+.record-list {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 5px 0 rgba(44, 42, 39, 0.06);
+}
+
+.record-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.record-list h2,
+.record-list p {
+  margin: 0;
+}
+
+.record-list--empty {
+  border-style: dashed;
+  color: var(--color-text-secondary);
+}
+
+.record-list__items {
+  display: grid;
+  gap: 10px;
+}
+
+.record-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.record-list__item > button:first-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+  padding: 10px;
+  text-align: left;
+}
+
+.record-list__item--selected > button:first-child {
+  border-color: var(--color-line-strong);
+}
+
+.record-list__item span,
+.record-list__item small {
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.record-list__item strong {
+  overflow-wrap: anywhere;
+}
+
+.record-list__delete {
+  min-width: 64px;
+  border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-warm);
+  cursor: pointer;
+  font-weight: 800;
+}
+
 @media (max-width: 430px) {
   .app-shell {
     padding-inline: 12px;
@@ -381,6 +543,23 @@ button {
   }
 
   .module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .records-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .backup-actions {
+    justify-content: stretch;
+  }
+
+  .backup-actions button,
+  .backup-actions label {
+    flex: 1 1 130px;
+  }
+
+  .record-list__item {
     grid-template-columns: 1fr;
   }
 }

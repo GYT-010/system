@@ -67,9 +67,9 @@ PWA-first MVP 的最小范围：
 - Language: TypeScript
 - UI: React
 - Build Tool: Vite
-- Styling: CSS Modules or scoped CSS with design tokens
+- Styling: Tailwind CSS plus project design tokens
 - State: lightweight local state first
-- Persistence: IndexedDB, preferably via a small wrapper such as Dexie only if justified
+- Persistence: IndexedDB through Dexie.js
 - PWA: Web App Manifest, Service Worker, installable iPhone Safari support
 - Testing: Vitest, React Testing Library, Playwright when UI flow matters
 
@@ -104,6 +104,8 @@ Recommended layers:
 - `features`: 按业务模块组织页面、状态和用例。
 - `components`: 可复用 UI 组件。
 - `models`: TypeScript 类型、枚举和领域模型。
+- `types`: 面向持久化和业务数据流的 TypeScript 类型。
+- `db`: Dexie database、schema 和 repositories。
 - `services`: 存储、日期、mock 数据、平台能力适配。
 - `styles`: design tokens、全局样式。
 - `utils`: 无业务状态的通用工具。
@@ -113,6 +115,7 @@ Rules:
 - UI 组件只处理展示和轻量交互。
 - 业务规则放到 feature 层或 service 层。
 - 存储逻辑不得散落在 View/component 中。
+- UI 只能调用 repository/service 暴露的函数，不直接操作 Dexie。
 - 模型命名要和未来 SwiftData 模型保持语义一致。
 - PWA 不能假装拥有 HealthKit 权限；只显示占位或手动录入。
 
@@ -162,6 +165,9 @@ Phase 0 使用 monorepo-style 结构，优先支持 PWA，保留 iOS 原生目�
 │   │       │   ├── health/
 │   │       │   └── settings/
 │   │       ├── models/
+│   │       ├── types/
+│   │       ├── db/
+│   │       │   └── repositories/
 │   │       ├── services/
 │   │       ├── styles/
 │   │       └── utils/
@@ -240,95 +246,55 @@ PWA 和未来 iOS 应保持一致的核心领域模型命名。
 - `notes`
 - `health`
 
-### StudySubject
+### RecordItem
+
+当前 PWA 使用统一 `records` 表承载学习、实验、饮食、旅游、视频、日常笔记和健康记录，不为每个模块重复建表。
+
+- `id`
+- `userId`
+- `moduleId`
+- `title`
+- `content`
+- `tags`
+- `mediaIds`
+- `createdAt`
+- `updatedAt`
+- `deletedAt`
+- `syncStatus`
+- `version`
+
+### ModuleItem
 
 - `id`
 - `name`
-- `colorToken`
+- `icon`
+- `color`
+- `description`
+- `order`
+- `enabled`
 - `createdAt`
 - `updatedAt`
 
-### StudyRecord
+### SettingsItem
+
+- `key`
+- `value`
+- `updatedAt`
+
+### MediaItem
 
 - `id`
-- `subjectId`
-- `date`
-- `durationMinutes`
-- `note`
-- `keywords`
-- `reviewDate`
+- `userId`
+- `moduleId`
+- `recordId`
+- `localUrl`
+- `fileName`
+- `mimeType`
 - `createdAt`
 - `updatedAt`
-
-### ExperimentProject
-
-- `id`
-- `title`
-- `summary`
-- `status`
-- `createdAt`
-- `updatedAt`
-
-### ExperimentRecord
-
-- `id`
-- `projectId`
-- `experimentDate`
-- `purpose`
-- `sampleInfo`
-- `conditions`
-- `steps`
-- `observations`
-- `resultSummary`
-- `todos`
-- `attachmentPlaceholders`
-- `createdAt`
-- `updatedAt`
-
-### DietRecord
-
-- `id`
-- `mealType`
-- `foodName`
-- `dateTime`
-- `note`
-- `mood`
-- `photoPlaceholder`
-- `createdAt`
-- `updatedAt`
-
-### TravelRecord
-
-- `id`
-- `placeName`
-- `startDate`
-- `endDate`
-- `journal`
-- `photoPlaceholders`
-- `createdAt`
-- `updatedAt`
-
-### VideoRecord
-
-- `id`
-- `title`
-- `url`
-- `platform`
-- `watchedAt`
-- `note`
-- `tags`
-- `createdAt`
-- `updatedAt`
-
-### DailyNote
-
-- `id`
-- `date`
-- `content`
-- `mood`
-- `todoItems`
-- `createdAt`
-- `updatedAt`
+- `deletedAt`
+- `syncStatus`
+- `version`
 
 ### HealthSnapshot
 
@@ -412,10 +378,11 @@ Implementation rules:
 ### PWA
 
 - MVP 使用 local-first storage。
-- 结构化记录优先使用 IndexedDB。
+- 结构化记录使用 IndexedDB，并通过 Dexie.js 封装。
 - 简单用户偏好可使用 `localStorage`，但不得存储敏感数据。
-- 存储 service 应隐藏底层实现，UI 不直接操作 IndexedDB。
-- 后续可增加 export/import，但必须先做隐私评估。
+- 数据访问放在 `src/db/repositories`，UI 不直接操作 IndexedDB 或 Dexie。
+- 当前提供 JSON export/import，避免浏览器数据被清理后无法恢复。
+- 预留 `apiClient` 和 `syncService`，但当前不接真实后端。
 
 ### Native iOS
 
@@ -460,6 +427,7 @@ Recommended commit messages:
 
 - 后续每次动手前先读 `codex.md`、`README.md` 和 `AGENTS.md`。
 - 保持 PWA-first，除非用户明确切换到原生 iOS 阶段。
+- 当前 PWA 数据层使用 Dexie.js，不直接在 UI 中操作 IndexedDB。
 - 不把所有业务逻辑写进 View 或组件。
 - 不提前实现没有现实需求的兼容层、复杂架构或抽象。
 - 目录、模型和组件命名必须稳定一致。
@@ -521,10 +489,13 @@ Recommended commit messages:
 
 ### Phase 3: Local Data Models
 
-- 创建核心 TypeScript models
-- 接入 IndexedDB storage service
-- 完成学习模块和实验模块基础 CRUD
-- 保持模型与未来 SwiftData 对齐
+- 创建核心 TypeScript types
+- 接入 Dexie + IndexedDB
+- 使用统一 `records` 表完成模块化记录 CRUD
+- 完成模块筛选、搜索、软删除
+- 提供 JSON 导出/导入
+- 预留 API 和 sync service
+- 保持模型与未来 SwiftData / PostgreSQL 对齐
 
 ### Phase 4: Experiment Daily Records
 
