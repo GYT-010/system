@@ -19,7 +19,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 ## 当前开发状态
 
-当前阶段：Phase 0 Project Planning
+当前阶段：Phase 1 PWA App Skeleton
 
 已规划内容：
 
@@ -32,7 +32,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 - Git/GitHub 工作流。
 - 隐私与调试规则。
 
-Phase 0 不包含可运行 App 代码。Phase 1 才会创建 PWA 项目骨架。
+Phase 1 已创建 PWA 项目骨架，包含 Vite + React + TypeScript 入口、基础组件、首页空壳、mock 数据、PWA manifest 和 service worker。
 
 ## 技术栈
 
@@ -123,12 +123,22 @@ PWA 架构原则：
 
 ## 如何运行 PWA
 
-Phase 0 尚未创建可运行 PWA。Phase 1 创建项目骨架后，预计运行方式为：
+Phase 1 已创建可运行 PWA 骨架。运行方式：
 
 ```bash
 cd apps/pwa
 npm install
 npm run dev
+```
+
+常用验证命令：
+
+```bash
+cd apps/pwa
+npm run lint
+npm run typecheck
+npm run test
+npm run build
 ```
 
 然后在浏览器中打开本地开发地址。iPhone 真机调试时，应让手机和开发机处于同一局域网，并访问 Vite 暴露的 network URL。

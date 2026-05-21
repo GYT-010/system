@@ -3,6 +3,7 @@ node_modules/
 .pnpm-store/
 .yarn/
 .npm/
+.npm-cache/
 
 # PWA / Web build output
 dist/

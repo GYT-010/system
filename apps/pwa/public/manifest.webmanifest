@@ -1,0 +1,19 @@
+{
+  "name": "LifePixelLog",
+  "short_name": "LifePixelLog",
+  "description": "A warm pixel-style personal life logging PWA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFDF8",
+  "theme_color": "#FFF7EC",
+  "icons": [
+    {
+      "src": "/icons/lifepixellog-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+import type { ModuleSummary } from '../models';
+import { PixelIconView } from './PixelIconView';
+
+interface PixelModuleCardProps {
+  module: ModuleSummary;
+}
+
+export function PixelModuleCard({ module }: PixelModuleCardProps) {
+  return (
+    <button
+      className={`pixel-module-card pixel-module-card--${module.colorToken}`}
+      type="button"
+      aria-label={`${module.name}模块，今日${module.todayCount}条记录`}
+    >
+      <PixelIconView
+        label={`${module.name}像素图标`}
+        pattern={module.iconPattern}
+        tone={module.colorToken}
+      />
+      <span className="pixel-module-card__content">
+        <span className="pixel-module-card__name">{module.name}</span>
+        <span className="pixel-module-card__description">{module.description}</span>
+        <span className="pixel-module-card__meta">
+          今日 {module.todayCount} 条 · {module.lastUpdatedLabel}
+        </span>
+      </span>
+    </button>
+  );
+}
