@@ -383,14 +383,16 @@ button {
 }
 
 .search-bar,
-.record-editor label {
+.record-editor label,
+.experiment-panel label {
   display: grid;
   gap: 6px;
   min-width: 0;
 }
 
 .search-bar span,
-.record-editor label span {
+.record-editor label span,
+.experiment-panel label span {
   color: var(--color-text-secondary);
   font-size: 0.82rem;
   font-weight: 800;
@@ -399,7 +401,9 @@ button {
 .search-bar input,
 .record-editor input,
 .record-editor select,
-.record-editor textarea {
+.record-editor textarea,
+.experiment-panel input,
+.experiment-panel textarea {
   width: 100%;
   border: 2px solid var(--color-line-strong);
   border-radius: var(--radius-control);
@@ -408,7 +412,8 @@ button {
   padding: 10px 12px;
 }
 
-.record-editor textarea {
+.record-editor textarea,
+.experiment-panel textarea {
   resize: vertical;
 }
 
@@ -444,6 +449,7 @@ button {
 }
 
 .record-editor,
+.experiment-panel,
 .record-list {
   display: grid;
   gap: 12px;
@@ -458,6 +464,61 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.experiment-panel {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-experiment) 20%, #fff 80%), #fff);
+}
+
+.experiment-panel__header,
+.experiment-panel__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.experiment-panel__header p,
+.experiment-panel__header h2 {
+  margin: 0;
+}
+
+.experiment-panel__header p {
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.experiment-panel__header h2 {
+  font-size: 1.08rem;
+}
+
+.experiment-panel__header span {
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 8px;
+}
+
+.experiment-panel__controls,
+.experiment-panel__grid {
+  display: grid;
+  gap: 10px;
+}
+
+.experiment-panel__controls {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.experiment-panel__attachments textarea {
+  background:
+    linear-gradient(rgba(44, 42, 39, 0.04) 1px, transparent 1px),
+    var(--color-surface);
+  background-size: 12px 12px;
 }
 
 .record-list h2,
@@ -557,6 +618,10 @@ button {
   .backup-actions button,
   .backup-actions label {
     flex: 1 1 130px;
+  }
+
+  .experiment-panel__controls {
+    grid-template-columns: 1fr;
   }
 
   .record-list__item {

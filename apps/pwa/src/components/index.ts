@@ -1,4 +1,5 @@
 export { EmptyStateView } from './EmptyStateView';
+export { ExperimentDailyPanel } from './ExperimentDailyPanel';
 export { PixelButton } from './PixelButton';
 export { PixelHeaderView } from './PixelHeaderView';
 export { PixelIconView } from './PixelIconView';

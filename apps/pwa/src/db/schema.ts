@@ -2,11 +2,11 @@ import type { ModuleItem } from '../types';
 import { nowIso } from '../utils/date';
 
 export const DATABASE_NAME = 'LifePixelLog';
-export const DATABASE_VERSION = 1;
+export const DATABASE_VERSION = 2;
 
 export const databaseStores = {
   profiles: 'id, userId, updatedAt, syncStatus',
-  records: 'id, userId, moduleId, createdAt, updatedAt, deletedAt, syncStatus, version, *tags',
+  records: 'id, userId, moduleId, recordDate, createdAt, updatedAt, deletedAt, syncStatus, version, *tags',
   modules: 'id, order, enabled, updatedAt',
   media: 'id, userId, moduleId, recordId, updatedAt, deletedAt, syncStatus, version',
   settings: 'key, updatedAt'

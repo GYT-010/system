@@ -253,15 +253,33 @@ PWA 和未来 iOS 应保持一致的核心领域模型命名。
 - `id`
 - `userId`
 - `moduleId`
+- `recordDate`
 - `title`
 - `content`
 - `tags`
 - `mediaIds`
+- `metadata`
 - `createdAt`
 - `updatedAt`
 - `deletedAt`
 - `syncStatus`
 - `version`
+
+### ExperimentDailyMetadata
+
+Phase 4 在统一 `records` 表内通过 `recordDate` 和 `metadata.kind = "experimentDaily"` 表达实验每日记录，不为实验模块拆分重复表。
+
+- `kind`
+- `projectTitle`
+- `experimentDate`
+- `fields.purpose`
+- `fields.sampleInfo`
+- `fields.conditions`
+- `fields.steps`
+- `fields.observations`
+- `fields.resultSummary`
+- `fields.todos`
+- `fields.attachmentPlaceholders`
 
 ### ModuleItem
 
@@ -499,10 +517,12 @@ Recommended commit messages:
 
 ### Phase 4: Experiment Daily Records
 
-- 实验项目详情页
-- 当天实验记录自动创建或读取
-- 日期选择器
-- 图片附件占位
+- 基于统一 `records` 表实现实验每日记录，不新增独立实验表
+- 使用 `recordDate` 支持按日期筛选
+- 使用 `ExperimentDailyMetadata` 保存实验目的、样品信息、实验条件、实验步骤、现象记录、结果总结、待办事项和图片附件占位
+- 选择实验模块后自动读取或创建当天记录
+- 提供日期选择器，切换日期时读取或创建对应日期记录
+- 图片附件本阶段仅保留文本占位，不实现真实文件管理
 
 ### Phase 5: Native iOS Planning and HealthKit
 

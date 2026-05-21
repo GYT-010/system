@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDatabaseForTests } from '../db/db';
+import { getTodayIsoDate } from '../services/dateService';
 import App from './App';
 
 describe('App', () => {
@@ -46,5 +47,27 @@ describe('App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '删除记录 SwiftUI 进阶' }));
     await waitFor(() => expect(screen.queryByText('SwiftUI 进阶')).not.toBeInTheDocument());
+  });
+  it('loads and saves structured daily experiment records', async () => {
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole('button', { name: /实验模块/ }));
+
+    const today = getTodayIsoDate();
+    expect(await screen.findByLabelText('实验日期')).toHaveValue(today);
+    expect(screen.getByLabelText('实验项目')).toHaveValue('默认实验项目');
+    await waitFor(() => expect(screen.getByRole('button', { name: '保存当天实验记录' })).not.toBeDisabled());
+
+    fireEvent.change(screen.getByLabelText('实验项目'), { target: { value: 'Hydrogel A' } });
+    fireEvent.change(screen.getByLabelText('实验目的'), { target: { value: 'Compare gel strength' } });
+    fireEvent.change(screen.getByLabelText('结果总结'), { target: { value: 'A2 is more stable' } });
+    fireEvent.click(screen.getByRole('button', { name: '保存当天实验记录' }));
+
+    expect(await screen.findByText(`Hydrogel A · ${today}`)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('实验日期'), { target: { value: '2026-05-20' } });
+
+    expect(await screen.findByDisplayValue('2026-05-20')).toBeInTheDocument();
+    expect(await screen.findByText('默认实验项目 · 2026-05-20')).toBeInTheDocument();
   });
 });

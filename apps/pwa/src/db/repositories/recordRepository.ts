@@ -26,10 +26,12 @@ export async function createRecord(input: CreateRecordInput) {
     id: createId('record'),
     userId: input.userId,
     moduleId: input.moduleId,
+    recordDate: input.recordDate,
     title: input.title.trim(),
     content: input.content.trim(),
     tags: normalizeTags(input.tags),
     mediaIds: input.mediaIds ?? [],
+    metadata: input.metadata,
     createdAt: timestamp,
     updatedAt: timestamp,
     syncStatus: 'local',
@@ -49,6 +51,10 @@ export async function listRecords(options: ListRecordOptions = {}) {
     }
 
     if (options.moduleId && record.moduleId !== options.moduleId) {
+      return false;
+    }
+
+    if (options.recordDate && record.recordDate !== options.recordDate) {
       return false;
     }
 

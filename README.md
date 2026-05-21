@@ -19,7 +19,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 ## 当前开发状态
 
-当前阶段：Phase 3 Local Records + Dexie CRUD
+当前阶段：Phase 4 Experiment Daily Records
 
 已规划内容：
 
@@ -33,6 +33,8 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 - 隐私与调试规则。
 
 Phase 3 已在首页 MVP 上接入 Dexie + IndexedDB 本地数据层，支持统一记录表、模块筛选、新增、编辑、软删除、搜索和 JSON 导入导出。
+
+Phase 4 已在实验模块中加入按日期记录能力：选择实验模块后自动读取或创建当天实验记录，支持实验日期、实验项目、实验目的、样品信息、实验条件、实验步骤、现象记录、结果总结、待办事项和图片附件占位。
 
 ## 技术栈
 
@@ -224,7 +226,7 @@ git push origin current-branch
 
 - `profiles`: 本地个人信息，预留 `userId`、`syncStatus`、`version`。
 - `modules`: 模块配置，例如学习、实验、饮食、旅游、视频、日常笔记、健康。
-- `records`: 统一记录表，通过 `moduleId` 区分模块。
+- `records`: 统一记录表，通过 `moduleId` 区分模块；Phase 4 增加 `recordDate` 和 `metadata`，用于实验每日记录等结构化场景。
 - `media`: 媒体占位表，当前不实现真实文件管理。
 - `settings`: key-value 设置表。
 
@@ -252,7 +254,7 @@ git push origin current-branch
 
 ### 当前是否可以运行 App？
 
-可以运行 PWA 骨架和首页 MVP。进入 `apps/pwa` 后执行 `npm install` 和 `npm run dev`。
+可以运行 PWA 骨架、首页 MVP、本地记录 CRUD 和实验按日期记录。进入 `apps/pwa` 后执行 `npm install` 和 `npm run dev`。
 
 ### 为什么优先 PWA 而不是 SwiftUI？
 

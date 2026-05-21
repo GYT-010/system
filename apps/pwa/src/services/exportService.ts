@@ -1,4 +1,5 @@
 import { db } from '../db/db';
+import { DATABASE_VERSION } from '../db/schema';
 import type { MediaItem, ModuleItem, ProfileItem, RecordItem, SettingsItem } from '../types';
 
 export interface BackupPayload {
@@ -16,7 +17,7 @@ export async function exportData() {
   return {
     appName: 'LifePixelLog',
     exportedAt: new Date().toISOString(),
-    schemaVersion: 1,
+    schemaVersion: DATABASE_VERSION,
     profiles: await db.profiles.toArray(),
     modules: await db.modules.toArray(),
     records: await db.records.toArray(),

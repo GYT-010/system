@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   EmptyStateView,
+  ExperimentDailyPanel,
   PixelHeaderView,
   PixelModuleCard,
   RecordEditor,
@@ -8,16 +9,23 @@ import {
   SearchBar
 } from '../../components';
 import {
+  DEFAULT_EXPERIMENT_PROJECT_TITLE,
   createRecord,
+  createEmptyExperimentFields,
+  getExperimentFields,
+  getOrCreateExperimentDailyRecord,
   initializeDefaultModules,
+  isExperimentDailyMetadata,
   listRecords,
   softDeleteRecord,
+  updateExperimentDailyRecord,
   updateRecord
 } from '../../db/repositories';
 import { createBackupJson, restoreBackupJson } from '../../services/backupService';
+import { getTodayIsoDate } from '../../services/dateService';
 import { getHomeDashboardMock } from '../../services/mockDataService';
 import { toModuleSummary } from '../../services/modulePresentation';
-import type { ModuleId, ModuleItem, RecordItem } from '../../types';
+import type { ExperimentRecordFields, ModuleId, ModuleItem, RecordItem } from '../../types';
 
 function recordMatchesSearch(record: RecordItem, query: string) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -40,10 +48,15 @@ export function HomePage() {
   const [selectedRecord, setSelectedRecord] = useState<RecordItem>();
   const [searchQuery, setSearchQuery] = useState('');
   const [backupMessage, setBackupMessage] = useState('');
+  const [experimentDate, setExperimentDate] = useState(getTodayIsoDate());
+  const [experimentProjectTitle, setExperimentProjectTitle] = useState(DEFAULT_EXPERIMENT_PROJECT_TITLE);
+  const [experimentFields, setExperimentFields] = useState<ExperimentRecordFields>(() => createEmptyExperimentFields());
+  const [experimentRecord, setExperimentRecord] = useState<RecordItem>();
+  const [isExperimentLoading, setIsExperimentLoading] = useState(false);
 
-  async function refreshRecords() {
+  const refreshRecords = useCallback(async () => {
     setRecords(await listRecords());
-  }
+  }, []);
 
   useEffect(() => {
     let isActive = true;
@@ -64,6 +77,40 @@ export function HomePage() {
       isActive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (selectedModuleId !== 'experiment' || !experimentDate) {
+      return;
+    }
+
+    let isActive = true;
+
+    async function loadExperimentRecord() {
+      setIsExperimentLoading(true);
+      const dailyRecord = await getOrCreateExperimentDailyRecord({
+        experimentDate,
+        projectTitle: DEFAULT_EXPERIMENT_PROJECT_TITLE
+      });
+
+      if (isActive) {
+        setExperimentRecord(dailyRecord);
+        setExperimentProjectTitle(
+          isExperimentDailyMetadata(dailyRecord.metadata)
+            ? dailyRecord.metadata.projectTitle
+            : DEFAULT_EXPERIMENT_PROJECT_TITLE
+        );
+        setExperimentFields(getExperimentFields(dailyRecord));
+        await refreshRecords();
+        setIsExperimentLoading(false);
+      }
+    }
+
+    void loadExperimentRecord();
+
+    return () => {
+      isActive = false;
+    };
+  }, [experimentDate, refreshRecords, selectedModuleId]);
 
   const moduleSummaries = useMemo(
     () => modules.map((module) => toModuleSummary(module, records)),
@@ -104,6 +151,53 @@ export function HomePage() {
       setSelectedRecord(undefined);
     }
 
+    if (experimentRecord?.id === recordId) {
+      setExperimentRecord(undefined);
+      setExperimentFields(createEmptyExperimentFields());
+    }
+
+    await refreshRecords();
+  }
+
+  function handleSelectRecord(record: RecordItem) {
+    setSelectedRecord(record);
+
+    if (record.moduleId === 'experiment' && isExperimentDailyMetadata(record.metadata)) {
+      setExperimentRecord(record);
+      setExperimentDate(record.metadata.experimentDate);
+      setExperimentProjectTitle(record.metadata.projectTitle);
+      setExperimentFields(getExperimentFields(record));
+    }
+  }
+
+  function handleExperimentDateChange(date: string) {
+    setExperimentDate(date);
+    setSelectedRecord(undefined);
+  }
+
+  function handleExperimentFieldChange(field: keyof ExperimentRecordFields, value: string | string[]) {
+    setExperimentFields((currentFields) => ({
+      ...currentFields,
+      [field]: value
+    }));
+  }
+
+  async function handleSaveExperimentRecord() {
+    const activeRecord =
+      experimentRecord ??
+      (await getOrCreateExperimentDailyRecord({
+        experimentDate,
+        projectTitle: experimentProjectTitle
+      }));
+    const updatedRecord = await updateExperimentDailyRecord(activeRecord.id, {
+      experimentDate,
+      projectTitle: experimentProjectTitle,
+      fields: experimentFields
+    });
+
+    setExperimentRecord(updatedRecord);
+    setExperimentFields(getExperimentFields(updatedRecord));
+    setSelectedRecord(undefined);
     await refreshRecords();
   }
 
@@ -200,20 +294,34 @@ export function HomePage() {
         </div>
         {backupMessage ? <p className="backup-message">{backupMessage}</p> : null}
 
-        <RecordEditor
-          modules={modules}
-          selectedModuleId={selectedModuleId}
-          selectedRecord={selectedRecord}
-          onCancelEdit={() => setSelectedRecord(undefined)}
-          onSave={(input) => void handleSaveRecord(input)}
-        />
+        {selectedModuleId === 'experiment' ? (
+          <ExperimentDailyPanel
+            experimentDate={experimentDate}
+            fields={experimentFields}
+            isLoading={isExperimentLoading}
+            projectTitle={experimentProjectTitle}
+            record={experimentRecord}
+            onDateChange={handleExperimentDateChange}
+            onFieldChange={handleExperimentFieldChange}
+            onProjectTitleChange={setExperimentProjectTitle}
+            onSave={() => void handleSaveExperimentRecord()}
+          />
+        ) : (
+          <RecordEditor
+            modules={modules}
+            selectedModuleId={selectedModuleId}
+            selectedRecord={selectedRecord}
+            onCancelEdit={() => setSelectedRecord(undefined)}
+            onSave={(input) => void handleSaveRecord(input)}
+          />
+        )}
 
         <RecordList
           modules={modules}
           records={visibleRecords}
           selectedRecordId={selectedRecord?.id}
           onDelete={(recordId) => void handleDeleteRecord(recordId)}
-          onSelect={setSelectedRecord}
+          onSelect={handleSelectRecord}
         />
       </section>
 
