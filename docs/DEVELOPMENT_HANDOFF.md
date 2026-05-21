@@ -7,14 +7,15 @@
 - Date: 2026-05-21
 - Repository: `https://github.com/GYT-010/system`
 - Workspace path: `E:\codex_Project\person_system`
-- Current branch: `feature/experiment-records`
+- Current branch: `feature/healthkit`
+- Current phase: Phase 5 Native iOS / HealthKit Planning
 - Phase 4 baseline commit: `92c581a feat: add experiment daily records`
 - Current app target: Web/PWA first
 - PWA package path: `apps/pwa`
 - Root `package.json`: not present
 - Native iOS path reserved for later: `apps/ios/LifePixelLog`
 
-The project is currently complete through Phase 4. The next phase should start from `feature/experiment-records` and create or switch to `feature/healthkit` only after rereading the project docs.
+The project is currently complete through Phase 5 planning. Phase 5 is documentation-only: it creates the native iOS / HealthKit boundary and keeps PWA behavior unchanged.
 
 ## 2. Product Direction
 
@@ -101,6 +102,17 @@ Important product constraints:
   - 图片附件占位
 - Added repository tests and UI tests.
 
+### Phase 5: Native iOS / HealthKit Planning
+
+- Created the `feature/healthkit` phase branch.
+- Added the native HealthKit architecture decision document:
+  - `docs/decisions/native-ios-healthkit-phase5.md`
+- Kept `apps/pwa/src` unchanged.
+- Kept `apps/ios/LifePixelLog` as placeholder directories only.
+- Confirmed Phase 5 does not add Swift source, Xcode project files, HealthKit entitlements, signing assets, local build caches, or real health data.
+- Defined `HealthKitService` as the future boundary for authorization and today's step count reads.
+- Deferred real native implementation until a later phase where Xcode build verification is available.
+
 ## 4. Current Source Map
 
 Key PWA files:
@@ -126,6 +138,7 @@ Key PWA files:
 - `apps/pwa/src/app/App.test.tsx`: dashboard and UI workflow tests.
 - `apps/pwa/src/db/repositories/recordRepository.test.ts`: generic record repository tests.
 - `apps/pwa/src/db/repositories/experimentRepository.test.ts`: experiment repository tests.
+- `docs/decisions/native-ios-healthkit-phase5.md`: Phase 5 native iOS / HealthKit boundary decision.
 
 ## 5. How To Run
 
@@ -162,7 +175,11 @@ npm run build
 npm audit --audit-level=moderate --cache .npm-cache
 ```
 
-Latest known Phase 4 result:
+Latest known Phase 5 result:
+
+- `npm run build`: passed.
+
+Latest full Phase 4 result:
 
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
@@ -177,7 +194,7 @@ Codex sandbox note:
 ## 7. Known Limitations
 
 - PWA cannot read HealthKit. It only shows health placeholders.
-- Native iOS project is still a placeholder; no Xcode project has been created yet.
+- Native iOS project is still a placeholder; no Xcode project or Swift source has been created yet.
 - Experiment UI currently centers on one structured daily record flow. Multi-project experiment list/detail management is not complete.
 - `media` table and attachment fields are placeholders only; no real file storage or Photos integration exists.
 - No backend, login, cloud sync, or account system exists.
@@ -196,16 +213,15 @@ git branch -vv
 Expected current baseline before new work:
 
 ```text
-feature/experiment-records
-92c581a feat: add experiment daily records
+feature/healthkit
+Phase 5 Native iOS / HealthKit Planning
 ```
 
-For Phase 5:
+For the next native iOS implementation phase:
 
 ```bash
-git checkout feature/experiment-records
-git pull origin feature/experiment-records
-git checkout -b feature/healthkit
+git checkout feature/healthkit
+git pull origin feature/healthkit
 ```
 
 After each phase:
@@ -219,25 +235,22 @@ git push origin current-branch
 
 Do not use destructive Git commands such as `git reset --hard` unless the user explicitly requests them.
 
-## 9. Recommended Phase 5 Scope
+## 9. Recommended Next Scope
 
-The original roadmap says Phase 5 is HealthKit. Because the project is PWA-first and there is not yet a native Xcode project, start Phase 5 with architecture-safe native planning rather than rushing into large iOS implementation.
+Phase 5 intentionally stopped at architecture-safe native planning because the project is PWA-first and there is not yet a native Xcode project.
 
-Recommended Phase 5 steps:
+Recommended next steps:
 
 1. Re-read `AGENTS.md`, `codex.md`, `README.md`, and this handoff file.
-2. Confirm current Git state and branch from `feature/experiment-records` to `feature/healthkit`.
-3. Decide whether Phase 5 should:
-   - create a minimal SwiftUI project scaffold under `apps/ios/LifePixelLog`, or
-   - first add docs for native iOS architecture and HealthKit boundaries.
-4. If creating native files, keep the first cut minimal:
+2. Confirm current Git state on `feature/healthkit`.
+3. If creating native files, keep the first cut minimal:
    - `LifePixelLogApp.swift`
    - basic model placeholders aligned with PWA types
    - `HealthKitService.swift` interface/skeleton
    - no real HealthKit sample data
    - no Apple certificates or signing assets
-5. Keep PWA working. Do not break `apps/pwa`.
-6. Run PWA validation after any shared documentation or workspace changes.
+4. Keep PWA working. Do not break `apps/pwa`.
+5. Run PWA validation after any shared documentation or workspace changes.
 
 ## 10. Suggested New Codex Prompt
 

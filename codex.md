@@ -5,7 +5,8 @@
 ## 0. Current Development Snapshot
 
 - Current date: 2026-05-21
-- Current branch: `feature/experiment-records`
+- Current branch: `feature/healthkit`
+- Current phase: Phase 5 Native iOS / HealthKit Planning
 - Phase 4 baseline commit: `92c581a feat: add experiment daily records`
 - Current primary app: PWA in `apps/pwa`
 - Root `package.json`: not present; use `apps/pwa/package.json`
@@ -18,10 +19,12 @@ Completed phases:
 - Phase 2 Home Dashboard MVP: implemented iPhone-first home dashboard, personal header, health placeholder, module grid, pixel visual style, UI tests.
 - Phase 3 Local Data Models: added Dexie + IndexedDB, unified `records` table, module/settings repositories, record CRUD, soft delete, search, JSON import/export, API/sync placeholders.
 - Phase 4 Experiment Daily Records: added `recordDate`, `metadata`, `ExperimentDailyMetadata`, experiment repository helpers, structured daily experiment panel, date switching, attachment placeholder, repository/UI tests.
+- Phase 5 Native iOS / HealthKit Planning: documented the native iOS and `HealthKitService` boundary, kept PWA unchanged, and deferred Swift/Xcode scaffolding until it can be verified safely.
 
-Known constraints before Phase 5:
+Known constraints after Phase 5:
 
 - PWA cannot read HealthKit. Any real HealthKit work must happen in the future native iOS track.
+- Phase 5 is documentation-only. No Swift source, Xcode project, HealthKit entitlement, signing asset, or real HealthKit data access has been added.
 - Experiment records currently support one structured daily record per date in the active UI flow. Multi-project experiment management is still future work.
 - Media is metadata/placeholder only; no real file storage or Photos integration exists yet.
 - No backend, login, cloud sync, App Store config, or real HealthKit data access has been implemented.
@@ -38,6 +41,15 @@ npm audit --audit-level=moderate --cache .npm-cache
 ```
 
 All passed at the end of Phase 4.
+
+Latest verified command from Phase 5:
+
+```bash
+cd apps/pwa
+npm run build
+```
+
+Passed after the Phase 5 documentation updates.
 
 ## 1. Project Vision
 
@@ -428,6 +440,17 @@ Implementation rules:
 - 不记录或提交真实 HealthKit 数据样本。
 - 测试和 Preview 只能使用 mock 数据。
 
+### Phase 5 Decision
+
+Phase 5 does not create Swift source files or an Xcode project. It closes the planning boundary first:
+
+- Native HealthKit work must live behind `HealthKitService`.
+- SwiftUI views must consume view models or plain state, not call HealthKit directly.
+- The first native implementation should request permission and read today's step count only.
+- Heart rate, sleep, and energy remain interface or UI placeholders until a later phase.
+- Preview and tests must use mock health snapshots only.
+- No Apple signing files, provisioning profiles, entitlements, local build caches, or real health samples should be committed.
+
 ## 11. Persistence Strategy
 
 ### PWA
@@ -563,12 +586,11 @@ Recommended commit messages:
 
 ### Phase 5: Native iOS Planning and HealthKit
 
-- 创建 SwiftUI 项目骨架
-- 创建 `HealthKitService`
-- 权限申请
-- 步数读取
-- 未授权提示
-- SwiftUI Preview 和 mock health snapshots
+- 创建 `feature/healthkit` 分支
+- 补充 Native iOS / HealthKit 架构边界文档
+- 明确 `HealthKitService`、权限策略、mock-only Preview 和隐私规则
+- 保持 PWA 可运行，不修改 `apps/pwa/src`
+- 不创建 Xcode project、Swift 源码、证书、entitlement 或真实 HealthKit 数据
 
 ### Phase 6: Life Modules
 

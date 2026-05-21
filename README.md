@@ -15,7 +15,8 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 当前基线：
 
-- 当前分支：`feature/experiment-records`
+- 当前分支：`feature/healthkit`
+- 当前阶段：Phase 5 Native iOS / HealthKit Planning
 - Phase 4 基线提交：`92c581a feat: add experiment daily records`
 - 当前 PWA 包路径：`apps/pwa`
 - 根目录没有 `package.json`，所有 npm 命令都在 `apps/pwa` 下执行。
@@ -35,7 +36,7 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 ## 当前开发状态
 
-当前阶段：Phase 4 Experiment Daily Records
+当前阶段：Phase 5 Native iOS / HealthKit Planning
 
 已规划内容：
 
@@ -51,6 +52,8 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 Phase 3 已在首页 MVP 上接入 Dexie + IndexedDB 本地数据层，支持统一记录表、模块筛选、新增、编辑、软删除、搜索和 JSON 导入导出。
 
 Phase 4 已在实验模块中加入按日期记录能力：选择实验模块后自动读取或创建当天实验记录，支持实验日期、实验项目、实验目的、样品信息、实验条件、实验步骤、现象记录、结果总结、待办事项和图片附件占位。
+
+Phase 5 已完成原生 iOS / HealthKit 最小规划收尾：明确 PWA 继续保持可运行，HealthKit 只能在后续 Native iOS 路线中通过 `HealthKitService` 接入；本阶段不读取真实 HealthKit 数据，不创建 Xcode project，不提交 Apple 证书、provisioning profile、entitlement、本地构建缓存或隐私数据。
 
 ## 技术栈
 
@@ -168,17 +171,15 @@ npm audit --audit-level=moderate --cache .npm-cache
 
 然后在浏览器中打开本地开发地址。iPhone 真机调试时，应让手机和开发机处于同一局域网，并访问 Vite 暴露的 network URL。
 
-最新 Phase 4 验证结果：
+最新 Phase 5 验证结果：
 
-- `npm run lint`: 通过。
-- `npm run typecheck`: 通过。
-- `npm run test`: 通过，`3 passed` / `10 passed`。
 - `npm run build`: 通过。
-- `npm audit --audit-level=moderate --cache .npm-cache`: `0 vulnerabilities`。
+
+Phase 4 完成时，`npm run lint`、`npm run typecheck`、`npm run test`、`npm run build`、`npm audit --audit-level=moderate --cache .npm-cache` 均通过。
 
 ## 如何在 Xcode 中运行
 
-Phase 0 尚未创建 Xcode project。进入原生 iOS 阶段后，预计流程为：
+Phase 5 仍未创建 Xcode project。进入原生 iOS 实现阶段后，预计流程为：
 
 1. 打开 `apps/ios/LifePixelLog` 下的 Xcode project 或 workspace。
 2. 选择 iOS 17+ simulator 或已连接 iPhone。
@@ -278,7 +279,8 @@ Phase 4 实验每日记录通过统一 `records` 表实现：
 - Phase 2: 完成首页 MVP。
 - Phase 3: 接入 Dexie + IndexedDB，完成统一记录 CRUD。
 - Phase 4: 完成实验模块按日期记录。
-- Phase 5: 规划并实现原生 HealthKit 步数读取。
+- Phase 5: 完成原生 iOS / HealthKit 架构边界规划。
+- Next: 创建最小 SwiftUI skeleton 与 `HealthKitService` skeleton，但不提交证书、真实 HealthKit 数据或本地构建缓存。
 - Phase 6: 完成饮食、旅行、视频、日常笔记模块。
 - Phase 7: 加入 GitHub Actions、隐私说明、错误处理和 PWA install QA。
 
