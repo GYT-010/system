@@ -2,12 +2,39 @@
 
 本文件定义 Codex / AI Coding Agent 在 LifePixelLog 项目中的工程约束。除非用户明确覆盖，本文件优先适用于本仓库内所有工作。
 
+## 0. 当前交接快照
+
+- 当前日期：2026-05-21。
+- 当前优先路线：Web/PWA first，目标是在 iPhone Safari 中添加到主屏幕并像 App 一样使用。
+- 当前分支：`feature/experiment-records`。
+- Phase 4 基线提交：`92c581a feat: add experiment daily records`。
+- 当前已完成到 Phase 4：
+  - Phase 0：项目规划、核心文档、PWA-first monorepo 结构。
+  - Phase 1：`apps/pwa` Vite + React + TypeScript + PWA skeleton。
+  - Phase 2：首页仪表盘 MVP、像素风模块卡片、健康占位。
+  - Phase 3：Dexie + IndexedDB 本地数据层、统一 `records` 表、CRUD、软删除、搜索、JSON 导入导出。
+  - Phase 4：实验模块按日期自动读取或创建每日记录，结构化字段存入 `metadata.kind = "experimentDaily"`，不拆独立实验表。
+- 当前 PWA 包路径：`apps/pwa`。根目录没有 `package.json`。
+- 常用命令：
+  - `cd apps/pwa`
+  - `npm install`
+  - `npm run dev -- --port 5173 --strictPort`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run test`
+  - `npm run build`
+  - `npm audit --audit-level=moderate --cache .npm-cache`
+- 最新已知验证结果：Phase 4 完成时 `lint`、`typecheck`、`test`、`build`、`npm audit` 均通过；`test` 为 `3 passed` / `10 passed`。
+- 下一阶段建议：Phase 5 使用 `feature/healthkit`，先做 Native iOS / HealthKit 规划与最小 SwiftUI 骨架，不要推翻 PWA 结构。
+- 新会话继续开发前，除了阅读本文件，还必须阅读 `docs/DEVELOPMENT_HANDOFF.md`。
+
 ## 1. 工作前置规则
 
 - 每次继续开发、修复 bug、添加新模块、重构代码或排查构建问题前，必须先阅读：
   - `codex.md`
   - `README.md`
   - `AGENTS.md`
+  - `docs/DEVELOPMENT_HANDOFF.md`
 - 不允许绕过项目架构随意创建文件。
 - 不允许在不了解上下文的情况下直接重写目录、模型或核心组件。
 - 如果出现编译错误、功能冲突、目录混乱、命名不一致，必须先回到 `codex.md` 和 `README.md` 对照架构，再制定最小修复方案。

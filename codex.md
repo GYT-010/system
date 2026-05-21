@@ -2,6 +2,43 @@
 
 > 本文件是 LifePixelLog 后续开发的核心上下文。每次继续开发、修复 bug、添加模块、重构代码或排查编译问题前，必须先阅读本文件、`README.md` 和 `AGENTS.md`。
 
+## 0. Current Development Snapshot
+
+- Current date: 2026-05-21
+- Current branch: `feature/experiment-records`
+- Phase 4 baseline commit: `92c581a feat: add experiment daily records`
+- Current primary app: PWA in `apps/pwa`
+- Root `package.json`: not present; use `apps/pwa/package.json`
+- Handoff document for new Codex sessions: `docs/DEVELOPMENT_HANDOFF.md`
+
+Completed phases:
+
+- Phase 0 Project Planning: created core docs, `.gitignore`, monorepo-style PWA-first structure, and iOS placeholder directories.
+- Phase 1 PWA App Skeleton: created Vite + React + TypeScript PWA skeleton, manifest/service worker basics, design tokens, base components, mock data, tests.
+- Phase 2 Home Dashboard MVP: implemented iPhone-first home dashboard, personal header, health placeholder, module grid, pixel visual style, UI tests.
+- Phase 3 Local Data Models: added Dexie + IndexedDB, unified `records` table, module/settings repositories, record CRUD, soft delete, search, JSON import/export, API/sync placeholders.
+- Phase 4 Experiment Daily Records: added `recordDate`, `metadata`, `ExperimentDailyMetadata`, experiment repository helpers, structured daily experiment panel, date switching, attachment placeholder, repository/UI tests.
+
+Known constraints before Phase 5:
+
+- PWA cannot read HealthKit. Any real HealthKit work must happen in the future native iOS track.
+- Experiment records currently support one structured daily record per date in the active UI flow. Multi-project experiment management is still future work.
+- Media is metadata/placeholder only; no real file storage or Photos integration exists yet.
+- No backend, login, cloud sync, App Store config, or real HealthKit data access has been implemented.
+
+Latest verified commands from Phase 4:
+
+```bash
+cd apps/pwa
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm audit --audit-level=moderate --cache .npm-cache
+```
+
+All passed at the end of Phase 4.
+
 ## 1. Project Vision
 
 LifePixelLog 是一个面向个人长期使用的生命过程记录 App。它以像素简笔画和轻量手账风格，帮助用户记录学习、实验、饮食、旅行、视频素材、健康状态和日常笔记等人生片段。

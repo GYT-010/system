@@ -4,6 +4,22 @@ LifePixelLog 是一个像素简笔画漫画风格的个人生命过程记录 App
 
 当前优先开发 Web/PWA 版本，目标是在 iPhone Safari 中添加到主屏幕并像 App 一样使用。后续保留迁移到 SwiftUI + SwiftData + HealthKit 原生 iOS App 的架构。
 
+## 新会话交接
+
+如果在新的 Codex 页面继续开发，请先阅读：
+
+- `AGENTS.md`
+- `codex.md`
+- `README.md`
+- `docs/DEVELOPMENT_HANDOFF.md`
+
+当前基线：
+
+- 当前分支：`feature/experiment-records`
+- Phase 4 基线提交：`92c581a feat: add experiment daily records`
+- 当前 PWA 包路径：`apps/pwa`
+- 根目录没有 `package.json`，所有 npm 命令都在 `apps/pwa` 下执行。
+
 ## 功能概览
 
 计划中的核心模块：
@@ -131,12 +147,12 @@ PWA 架构原则：
 
 ## 如何运行 PWA
 
-Phase 1 已创建可运行 PWA 骨架。运行方式：
+Phase 4 当前可运行 PWA。运行方式：
 
 ```bash
 cd apps/pwa
 npm install
-npm run dev
+npm run dev -- --port 5173 --strictPort
 ```
 
 常用验证命令：
@@ -147,9 +163,18 @@ npm run lint
 npm run typecheck
 npm run test
 npm run build
+npm audit --audit-level=moderate --cache .npm-cache
 ```
 
 然后在浏览器中打开本地开发地址。iPhone 真机调试时，应让手机和开发机处于同一局域网，并访问 Vite 暴露的 network URL。
+
+最新 Phase 4 验证结果：
+
+- `npm run lint`: 通过。
+- `npm run typecheck`: 通过。
+- `npm run test`: 通过，`3 passed` / `10 passed`。
+- `npm run build`: 通过。
+- `npm audit --audit-level=moderate --cache .npm-cache`: `0 vulnerabilities`。
 
 ## 如何在 Xcode 中运行
 
@@ -231,6 +256,21 @@ git push origin current-branch
 - `settings`: key-value 设置表。
 
 记录使用软删除：删除时写入 `deletedAt`，默认列表隐藏已删除记录。
+
+Phase 4 实验每日记录通过统一 `records` 表实现：
+
+- `recordDate`: 日期筛选字段。
+- `metadata.kind = "experimentDaily"`: 标识结构化实验每日记录。
+- `metadata.projectTitle`: 实验项目名。
+- `metadata.experimentDate`: 实验日期。
+- `metadata.fields`: 实验目的、样品信息、实验条件、实验步骤、现象记录、结果总结、待办事项、图片附件占位。
+
+当前限制：
+
+- PWA 不能读取 HealthKit。
+- 实验模块 UI 当前以单日结构化记录为主，多实验项目列表和项目详情仍未实现。
+- 图片附件仍是文本占位，没有真实媒体文件管理。
+- 没有后端、登录、云同步或 App Store 配置。
 
 ## 后续优化计划
 
